@@ -17,4 +17,5 @@ model Sum {
   a     Float
   b     Float
   result Float
+  type  String
 }

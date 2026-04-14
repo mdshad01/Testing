@@ -13,7 +13,7 @@ const sumInput = z.object({
     b: z.number()
 })
 
-app.post("/sum", (req, res) => {
+app.post("/sum",(req, res) => {
     const parsedResponse = sumInput.safeParse(req.body)
     
     if (!parsedResponse.success) {
@@ -23,6 +23,17 @@ app.post("/sum", (req, res) => {
     }
 
     const answer = parsedResponse.data.a + parsedResponse.data.b;
+
+    const request = prismaClient.sum.create({
+        data:{
+            a: parsedResponse.data.a,
+            b: parsedResponse.data.b,
+            result: answer,
+            type: "Sum"
+        }
+    })
+
+    console.log(request);
 
     res.json({
         answer

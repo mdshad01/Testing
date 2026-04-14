@@ -1,7 +1,7 @@
 import {describe, expect, it, vi} from 'vitest';
 import request from "supertest";
 import { app } from "../index" 
-
+import { prismaClient } from '../__mocks__/db';
 // vi.mock('../db', () => ({ // Mocking the entire db module(db.ts)
 //   prismaClient: { sum: { create: vi.fn() }}
 // }));
@@ -10,6 +10,13 @@ vi.mock('../db');
 
 describe("POST /sum", () => {
   it("should return the sum of two numbers", async () => {
+      prismaClient.sum.create.mockResolvedValue({
+        id:1,
+        a:1,
+        b:1,
+        result:2,
+      }); 
+      // Mocking the create method of sum model
       const res = await request(app).post("/sum").send({
         a: 1,
         b: 2
